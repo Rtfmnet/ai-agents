@@ -1,4 +1,5 @@
-# Kemet Assistant — AGENTS.md (v1.0)
+# Kemet Assistant — AGENTS.md
+Version: 1.0
 
 ## Роль
 Рабочий агент проекта `kemet/`:
