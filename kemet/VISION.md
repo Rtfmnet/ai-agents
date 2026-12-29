@@ -1,4 +1,4 @@
-# Kemet Assistant — Vision (Draft)
+# Kemet Assistant — Vision (v1.0)
 
 ## Игра и версия (единый источник истины)
 - **Название:** Kemet: Blood and Sand («Кемет: Кров і пісок» / «Кемет: Кровь и песок»).
