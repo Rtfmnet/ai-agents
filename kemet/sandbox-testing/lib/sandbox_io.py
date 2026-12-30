@@ -17,7 +17,8 @@ SANDBOX_ROOT = Path(__file__).resolve().parent.parent
 PROJECT_ROOT = SANDBOX_ROOT.parent
 MOBILE_DIR = PROJECT_ROOT / "mobile"
 KB_DIR = PROJECT_ROOT / "kb"
-DEPLOYED_ZIP_DEFAULT = MOBILE_DIR / "deployment" / "kemet-skill.zip"
+DEPLOY_DIR = MOBILE_DIR / "deployment"
+DEPLOYED_ZIP_DEFAULT = DEPLOY_DIR / "kemet-skill-v1.0.zip"
 BASELINE_DIR = SANDBOX_ROOT / "baseline"
 BASELINE_ZIP = BASELINE_DIR / "kemet-skill.zip"
 BASELINE_MANIFEST = BASELINE_DIR / "manifest.json"
@@ -115,7 +116,7 @@ def resolve_deployed_zip(explicit_zip: Path | None = None) -> tuple[Path, str]:
             f"Deployed zip not found at {DEPLOYED_ZIP_DEFAULT}. "
             "Run mobile/build.ps1 or pass --deployed-zip."
         )
-    return DEPLOYED_ZIP_DEFAULT, "mobile/deployment/kemet-skill.zip"
+    return DEPLOYED_ZIP_DEFAULT, f"mobile/deployment/{DEPLOYED_ZIP_DEFAULT.name}"
 
 
 def freeze_baseline(source_zip: Path | None = None) -> dict[str, Any]:

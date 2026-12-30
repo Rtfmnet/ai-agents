@@ -5,10 +5,22 @@ $projectDir = Split-Path -Parent $mobileDir
 $skillSrc = Join-Path $mobileDir "SKILL.md"
 $kbSrc = Join-Path $projectDir "kb"
 $deployDir = Join-Path $mobileDir "deployment"
-$zipPath = Join-Path $deployDir "kemet-skill.zip"
 
 if (-not (Test-Path -LiteralPath $skillSrc)) { throw "Missing $skillSrc" }
 if (-not (Test-Path -LiteralPath $kbSrc)) { throw "Missing $kbSrc" }
+
+$skillRaw = Get-Content -LiteralPath $skillSrc -Raw -Encoding UTF8
+if ($skillRaw -notmatch "(?m)^Version:\s*([0-9]+\.[0-9]+(?:\.[0-9]+)?)\s*$") {
+    throw "Could not parse 'Version: X.Y' from $skillSrc"
+}
+$version = $Matches[1]
+$expectedSkillName = "kemet-v" + ($version -replace '\.', '-')
+
+if ($skillRaw -notmatch "(?m)^name:\s*$([Regex]::Escape($expectedSkillName))\s*$") {
+    throw "SKILL.md frontmatter 'name:' must match versioned name '$expectedSkillName' for Version: $version"
+}
+
+$zipPath = Join-Path $deployDir "kemet-skill-v$version.zip"
 
 $kbFiles = Get-ChildItem -LiteralPath $kbSrc -File -Filter "*.md" | Where-Object { $_.Name -ne "README.md" } | Sort-Object Name
 if ($kbFiles.Count -eq 0) { throw "No knowledge base .md files found in $kbSrc" }
@@ -46,7 +58,7 @@ try {
     }
 
     $zipInfo = Get-Item -LiteralPath $zipPath
-    Write-Host ("Built: {0} ({1} bytes)" -f $zipInfo.FullName, $zipInfo.Length)
+    Write-Host ("Built: {0} ({1} bytes) [skill name: {2}]" -f $zipInfo.FullName, $zipInfo.Length, $expectedSkillName)
 
     $check = [System.IO.Compression.ZipFile]::OpenRead($zipPath)
     try {
