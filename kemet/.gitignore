@@ -1,0 +1,19 @@
+# Project local artifacts (see AGENTS.md)
+kb/raw/
+user-in/
+models.md
+
+# Sandbox testing secrets and generated outputs
+sandbox-testing/.env
+sandbox-testing/.env.*
+!sandbox-testing/.env.example
+sandbox-testing/sandboxes/
+sandbox-testing/runs/
+sandbox-testing/baseline/
+sandbox-testing/artifacts/
+
+# Python & OS clutter
+**/__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db

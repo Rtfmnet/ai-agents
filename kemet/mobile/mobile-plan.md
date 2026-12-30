@@ -33,7 +33,7 @@ kemet/
     ...
     07-map-2p.md
   mobile/
-    plan.md                  # этот план
+    mobile-plan.md           # этот план
     SKILL.md                 # инструкции скилла (name: kemet)
     build.ps1                # собирает чистый zip через $env:TEMP (прямые слэши /, без мусора ОС)
     deployment/              # готовый пакет для загрузки
